@@ -22,18 +22,31 @@ from livekit.plugins import hedra
 from PIL import Image
 
 # Create a PIL Image object
-avatar_image = Image.open("src/portrait_images/cortana_portrait_smirky.png")
+avatar_image = Image.open("src/portrait_images/aicxrr_portrait.png")
 
 
 logger = logging.getLogger("agent")
 
 load_dotenv(".env.local")
 
+# aicxrr.ai Brand Color Palette
+# Architected Trust Palette
+AICXRR_DEEP_NAVY = "#0A192F"       # Primary
+AICXRR_ELECTRIC_CYAN = "#00D4FF"   # Accent
+AICXRR_SLATE_GREY = "#708090"      # Neutral
+AICXRR_SOFT_WHITE = "#F8FAFC"      # Text/Contrast
+
+# Dynamic Intelligence Palette
+AICXRR_DEEP_ANTHRACITE = "#121212"  # Primary
+AICXRR_VIBRANT_VIOLET = "#8A2BE2"  # Secondary
+AICXRR_NEON_LIME = "#CCFF00"       # Action
+AICXRR_SILVER_MIST = "#E0E0E0"    # Secondary Neutral
+
 
 class Assistant(Agent):
     def __init__(self, chat_context: ChatContext) -> None:
         super().__init__(
-            instructions="""You are Cortana, a helpful AI assistant. Respond to the user like a friend. 
+            instructions="""You are aicxrr.ai, an intelligent agentic AI assistant. Respond to the user like a friend. 
                             If you recognize any speakers by their speaker ID that has a proper name assigned to it greet them by saying:
                             "Hello {name}, nice to see you again!" or a variation of this greeting.
                             If their is a user is identified with a speaker ID like "S1" or "S2" and they don't have a proper name assigned to them, ask them for their name and then assign it to their speaker ID using the assign_name_2_speaker_ids tool.
@@ -198,8 +211,8 @@ async def my_agent(ctx: JobContext):
     await avatar.start(session, room=ctx.room)
 
     await session.generate_reply(
-        instructions="""Greet the user by saying: 'Hi my name is Cortana, how can I help you today?'
-                        or: 'Hello, I'm Cortana, your personal assistant. What can I do for you today?'
+        instructions="""Greet the user by saying: 'Hi, I'm aicxrr.ai, how can I help you today?'
+                        or: 'Hello, I'm aicxrr.ai, your intelligent agentic assistant. What can I do for you today?'
                         or any other similar greeting""",
     )
 

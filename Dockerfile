@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1
 
+# aicxrr.ai Companion - Dockerfile
 # Use the official UV Python base image with Python 3.13 on Debian Bookworm
 # UV is a fast Python package manager that provides better performance than pip
 # We use the slim variant to keep the image size smaller while still having essential tools
